@@ -1,13 +1,23 @@
-# Latent website
+# Latent
 
-The site for Latent, an Events as a Service org for AI safety. Live at https://latentprojects.com.
+A small Node.js (Express) site for Latent, an Events-as-a-Service organization for AI safety.
 
-It is a single static page, `index.html`, with no build step. The pixel-art background is drawn in the browser by the script at the bottom of the file.
+## Run
 
-## Editing
+```sh
+npm install
+npm start          # http://localhost:3000
+npm run dev        # restarts on file changes
+```
 
-1. Edit `index.html`.
-2. Open it in a browser to check it.
-3. Commit and push.
+## Structure
 
-The live site is hosted on Vercel (project `latent-events`). It is not yet connected to this repo, so a push does not update the live site on its own. Ask Sefika to redeploy, or connect the repo to the Vercel project.
+- `server.js` serves `public/` and handles `POST /api/interest` (the event proposal form on `/propose/`; `/jobs/` redirects there). Submissions are appended to `data/interest.json`, which is gitignored.
+- `public/index.html` is the homepage, `public/propose/index.html` the proposal page, `public/style.css` the shared styles.
+- `public/img/` holds the card illustrations.
+
+## To do before launch
+
+- Add team photos in the People section (`<img class="portrait" src="/img/edmund.jpg" alt="Edmund Bu">` in place of the initials).
+- Replace `hello@example.com` in the footers.
+- Update the Upcoming cards as events are confirmed.

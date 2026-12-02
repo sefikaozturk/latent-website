@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Propose an event | Latent Projects</title>
+  <meta name="description" content="Propose an AI safety event. Latent Projects plans, coordinates and runs it.">
+  <meta property="og:title" content="Propose an event | Latent Projects">
+  <meta property="og:description" content="Bringing the unseen to life. Tell us about the event you want to happen.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Latent Projects">
+  <meta property="og:url" content="https://latent-website-chi.vercel.app/propose/">
+  <meta property="og:image" content="https://latent-website-chi.vercel.app/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Latent Projects. Bringing the unseen to life.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Propose an event | Latent Projects">
+  <meta name="twitter:description" content="Bringing the unseen to life. Tell us about the event you want to happen.">
+  <meta name="twitter:image" content="https://latent-website-chi.vercel.app/img/og-image.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Newsreader:opsz,wght@6..72,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <header class="site-bar is-light">
+    <div class="bar">
+      <a class="mark" href="/" aria-label="Latent Projects home"><svg class="mark-icon" viewBox="208 156 568 536" aria-hidden="true"><path d="M288.13 216.07A280 280 0 1 0 679.89 200.4A220 220 0 1 1 288.13 216.07Z"/><circle cx="488" cy="288" r="128"/></svg><span class="mark-name">Latent Projects</span></a>
+      <nav class="tabs">
+        <a href="/#work">About</a>
+        <a href="/#events">Events</a>
+        <a href="/#how">How it works</a>
+        <a href="/#people">Team</a>
+        <a href="/#contact">Propose</a>
+        <a class="tab-cta" href="#apply">Get in touch</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <h1 class="page-title">Propose an event</h1>
+    <div class="page-lede">
+      <p>Have an event the AI safety community needs, but no one with the time to run it? Tell us about it. We work with organizations and individuals on events of every size, from a monthly reading group to a multi-day convening.</p>
+      <p>A few sentences is enough. We respond to every inquiry within three days.</p>
+    </div>
+    <h2 class="roles-h">How we can help</h2>
+    <ul class="roles">
+      <li>
+        <span class="role-name">Recurring events
+          <span class="role-desc">Research discussions, workshops and meetups that should happen regularly.</span></span>
+        <a class="role-apply" href="#apply" data-role="Recurring events">Choose this →</a>
+      </li>
+      <li>
+        <span class="role-name">Conferences, retreats &amp; convenings
+          <span class="role-desc">You bring the vision and programming. We handle venues, travel, recruitment and on-site operations.</span></span>
+        <a class="role-apply" href="#apply" data-role="Conferences & convenings">Choose this →</a>
+      </li>
+      <li>
+        <span class="role-name">An event no one owns
+          <span class="role-desc">A cross-organizational, cross-university or interdisciplinary idea that needs someone to lead it.</span></span>
+        <a class="role-apply" href="#apply" data-role="Event without an owner">Choose this →</a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="apply" id="apply">
+    <h2 class="apply-h">Tell us about it</h2>
+    <form class="eoi-form" id="eoi" novalidate>
+      <div class="eoi-fields">
+        <label class="eoi-field"><span>Name <b class="req">*</b></span>
+          <input type="text" name="name" autocomplete="name" required></label>
+        <label class="eoi-field"><span>Email <b class="req">*</b></span>
+          <input type="email" name="email" autocomplete="email" required></label>
+        <label class="eoi-field"><span>Organization</span>
+          <input type="text" name="org" autocomplete="organization" placeholder="Optional"></label>
+        <label class="eoi-field"><span>Type of event</span>
+          <select name="role" id="role">
+            <option value="">Not sure yet</option>
+            <option>Recurring events</option>
+            <option>Conferences &amp; convenings</option>
+            <option>Event without an owner</option>
+          </select></label>
+      </div>
+      <div class="eoi-side">
+        <label class="eoi-field"><span>What’s the event? <b class="req">*</b></span>
+          <textarea name="message" required placeholder="Who it’s for, roughly how many people, when and where, and what you hope comes out of it."></textarea></label>
+      </div>
+      <div class="eoi-actions">
+        <button class="eoi-btn" type="submit">Send</button>
+        <p class="eoi-msg" id="eoi-msg" role="status"></p>
+      </div>
+    </form>
+  </section>
+
+  <footer class="foot" id="contact">
+    <div class="foot-stack">
+      <h2 class="foot-h">Bringing the unseen to life.</h2>
+      <a class="stack-btn" href="https://forms.gle/VJtfHM3GoRxMFEA9A" target="_blank" rel="noopener">Tell us about your event <span aria-hidden="true">→</span></a>
+      <a class="stack-link" href="https://calendly.com/sefika" target="_blank" rel="noopener">Prefer to talk? Book a chat</a>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('eoi');
+    const msg = document.getElementById('eoi-msg');
+    const roleSel = document.getElementById('role');
+
+    document.querySelectorAll('.role-apply').forEach((a) =>
+      a.addEventListener('click', () => { roleSel.value = a.dataset.role; })
+    );
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('button');
+      const data = Object.fromEntries(new FormData(form));
+      msg.className = 'eoi-msg';
+      if (!data.name.trim() || !data.email.trim() || !data.message.trim()) {
+        msg.textContent = 'Please fill in the required fields.';
+        msg.classList.add('is-error');
+        return;
+      }
+      btn.disabled = true;
+      msg.textContent = 'Sending…';
+      try {
+        const res = await fetch('/api/interest', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const out = await res.json();
+        if (!res.ok || !out.ok) throw new Error(out.error || 'Something went wrong.');
+        form.classList.add('is-done');
+        msg.textContent = 'Thanks! We’ll be in touch soon.';
+      } catch (err) {
+        msg.textContent = err.message;
+        msg.classList.add('is-error');
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

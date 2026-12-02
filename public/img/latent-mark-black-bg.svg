@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="800" viewBox="0 0 1000 800">
+  <defs>
+    <mask id="crescent" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="800">
+      <rect width="1000" height="800" fill="black"/>
+      <circle cx="492" cy="408" r="280" fill="white"/>
+      <circle cx="488" cy="308" r="220" fill="black"/>
+    </mask>
+  </defs>
+  <rect width="1000" height="800" fill="#141413"/>
+  <rect width="1000" height="800" fill="#F2ECDC" mask="url(#crescent)"/>
+  <circle cx="488" cy="288" r="128" fill="#F2ECDC"/>
+</svg>
